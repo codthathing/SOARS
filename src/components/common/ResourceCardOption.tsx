@@ -1,18 +1,23 @@
 "use client";
-import { useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MoreVertical } from "lucide-react";
 import { CardFooter } from "../ui/card";
 import { UserResource } from "@/src/lib/db/types";
 import { useResourceOptions } from "@/src/hooks/useResourceOptions";
+import { updateShareDetails, useAppDispatch } from "@/src/store/store";
 
 interface ResourceCardOptionProps {
   id: string;
   type: UserResource["type"];
+  title: string;
+  hostname?: string;
   url?: string;
+  size_bytes?: number;
 }
 
-export default function ResourceCardOption({ id, type, url }: ResourceCardOptionProps) {
+export default function ResourceCardOption({ id, title, type, url, hostname, size_bytes }: ResourceCardOptionProps) {
+  const dispatch = useAppDispatch();
   const { handleOpen, handleView, handleDownload, showOptions, setShowOptions, handleAction } = useResourceOptions();
 
   return (
@@ -28,6 +33,7 @@ export default function ResourceCardOption({ id, type, url }: ResourceCardOption
             {type === "link" && (<button type="button" onClick={() => handleAction(() => handleOpen(url))} disabled={!url} className="cursor-pointer text-left capitalize disabled:cursor-not-allowed disabled:opacity-40">Open</button>)}
             {(type === "file" || type === "note") && (<button type="button" onClick={() => handleAction(() => handleView(type, id))} className="cursor-pointer text-left capitalize">View</button>)}
             {type === "file" && (<button type="button" onClick={() => handleAction(() => handleDownload(id))} className="cursor-pointer border-t border-soft-lavender pt-2 text-left capitalize">Download</button>)}
+            <button type="button" onClick={() => handleAction(() => dispatch(updateShareDetails({ status: true, id, title, type, hostname, size_bytes })))} className="cursor-pointer border-t border-soft-lavender pt-2 text-left capitalize">Share</button>
           </div>
         </>
       )}

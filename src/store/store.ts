@@ -1,6 +1,38 @@
-import { configureStore, createAsyncThunk, createEntityAdapter, createSlice } from "@reduxjs/toolkit";
+import { configureStore, createAsyncThunk, createEntityAdapter, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 import { Category, Collection, Tag, UserResource } from "../lib/db/types";
+
+export type ResourceShareState = {
+  status: boolean;
+  id: string;
+  title: string;
+  type: "link" | "file" | "note" | "collection" | null;
+  hostname?: string;
+  size_bytes?: number;
+};
+
+const initialState: ResourceShareState = {
+  status: false,
+  id: "",
+  title: "",
+  type: null,
+  hostname: "",
+  size_bytes: 0,
+};
+
+const resourceShareSlice = createSlice({
+  name: "share",
+  initialState,
+  reducers: {
+    updateShareDetails: (_state, action: PayloadAction<ResourceShareState>) => {
+      return { ...action.payload };
+    },
+    closeShareDetails: () => initialState,
+  },
+});
+
+export const { updateShareDetails, closeShareDetails } = resourceShareSlice.actions;
+
 
 const categoriesAdapter = createEntityAdapter<Category>();
 
@@ -35,7 +67,7 @@ const resourcesSlice = createSlice({
   }
 });
 
-export const { selectAll: selectAllResources } = resourcesAdapter.getSelectors((state: RootState) => state.resources);
+export const { selectAll: selectAllResources, selectById: selectResourceById } = resourcesAdapter.getSelectors((state: RootState) => state.resources);
 
 
 const tagsAdapter = createEntityAdapter<Tag>();
@@ -96,7 +128,8 @@ export const makeStore = (preloadedState: Store) => {
       categories: categoriesSlice.reducer,
       resources: resourcesSlice.reducer,
       tags: tagsSlice.reducer,
-      collections: collectionsSlice.reducer
+      collections: collectionsSlice.reducer,
+      share: resourceShareSlice.reducer,
     },
     devTools: process.env.NODE_ENV !== "production",
     preloadedState: {

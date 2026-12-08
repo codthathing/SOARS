@@ -28,7 +28,7 @@ export default function ResourceCard({ resources, className }: ResourceCardInter
 
   return (
     <div className={`flex flex-col gap-y-4 md:grid md:grid-cols-2 md:gap-2 ${className ?? ""}`}>
-      {resources.map(({ id, type, url, size_bytes, title, tags }) => {
+      {resources.map(({ id, type, url, size_bytes, title, tags, hostname }) => {
         const Icon = SAVES_ICON_MAP[type];
 
         return (
@@ -54,7 +54,7 @@ export default function ResourceCard({ resources, className }: ResourceCardInter
                 ))}
               </div>
             </CardContent>
-            <ResourceCardOption id={id} type={type} url={url} />
+            <ResourceCardOption id={id} type={type} url={url} title={title} hostname={hostname} size_bytes={size_bytes} />
           </Card>
         );
       })}

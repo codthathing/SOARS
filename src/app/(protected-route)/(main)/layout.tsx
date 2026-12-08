@@ -1,3 +1,4 @@
+import ResourceCardShare from "@/src/components/common/ResourceCardShare";
 import HomeFooter from "@/src/components/home/HomeFooter";
 import ProtectedLayoutWrapper from "@/src/components/layout/ProtectedLayoutWrapper";
 import { getUserDetails } from "@/src/utils/getUserDetails";
@@ -14,6 +15,7 @@ export default async function PageLayout({ children }: { children: ReactNode }) 
         </div>
         <HomeFooter />
       </section>
+      <ResourceCardShare />
     </ProtectedLayoutWrapper>
   );
 }
